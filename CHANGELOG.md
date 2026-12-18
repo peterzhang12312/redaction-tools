@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.1.0 - 2026-12-18
+First release.
+- Two static pages built by `build.mjs`: company and real estate development profiles.
+- Inputs: pasted text, `.txt`, `.md`, `.csv`, `.docx`, `.pdf`. Outputs are rebuilt from scratch: `.txt`, `.csv`, a new plain-paragraph `.docx`, and an image-only `.pdf`.
+- Detection of common identifiers plus real estate and company extras, a private term list, a never-redact list, an optional court-filing mode, and a privilege-word notice.
+- Review screen before anything is applied; hand-drawn boxes on PDF pages; per-page check before PDF download.
+- Name suggestions after labels written in normal or capital letters; long numbers drawn with wide letter spacing in a PDF are matched.
+- Verification after export (survivor search for text, CSV and DOCX; for PDF only a check that the new file holds no text or annotations and that the painted boxes are black, with no value search) and a redaction log without original values.
+- Content Security Policy limiting connections to the page's own origin; no analytics or storage.
+- Unit tests (20) and a browser end-to-end script, with invented fixtures.
+- Bundled pdf.js 6.5.438 (Apache-2.0).

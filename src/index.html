@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; font-src 'self' data: blob:; worker-src blob:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body data-profile="{{PROFILE}}">
+<main>
+<h1>{{TITLE}}</h1>
+<p>{{LEAD}} It runs in your browser: your document is not uploaded.</p>
+<div class="warn" role="note">
+  <p><strong>Redaction is not guaranteed. A person must read every page of the output before it is shared.</strong></p>
+  <p>The tool misses things: above all names it was not given, anything inside pictures, handwriting, and unusual layouts. Whole columns can be blanked only in CSV files: names inside Word or PDF tables are found only if you list them. Word formatting is not kept, and PDF pages come out as pictures. This is a software tool, not legal advice. It does not decide what is privileged.</p>
+</div>
+
+<form id="input-form" autocomplete="off" aria-labelledby="h-doc">
+  <h2 id="h-doc">1. Your document</h2>
+  <label for="file">File (.pdf, .docx, .csv, .txt, .md)</label>
+  <input type="file" id="file" name="file" accept=".pdf,.docx,.csv,.txt,.md">
+  <label for="paste">Or paste text</label>
+  <textarea id="paste" name="paste" rows="5" spellcheck="false" autocomplete="off" autocorrect="off"></textarea>
+
+  <h2>2. Names only you know</h2>
+  <label for="terms">One per line. Start with <code>person:</code>, <code>minor:</code>, <code>entity:</code> or <code>project:</code></label>
+  <textarea id="terms" name="terms" rows="6" spellcheck="false" autocomplete="off" autocorrect="off" placeholder="{{TERMS}}"></textarea>
+  <label for="load-terms">Or load your private list from a text file</label>
+  <input type="file" id="load-terms" name="load-terms" accept=".txt">
+  <label for="never">Never redact (one per line)</label>
+  <textarea id="never" name="never" rows="2" spellcheck="false" autocomplete="off" autocorrect="off"></textarea>
+  <label class="pick"><input type="checkbox" id="court" name="court"> Court filing: keep the last four digits of ID and account numbers and only the birth year (it does not by itself make a filing comply)</label>
+
+  <p><button type="submit">Find sensitive items</button> <button type="button" id="clear">Clear everything</button></p>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+
+<section id="review" hidden aria-labelledby="h-review">
+  <h2 id="h-review">3. What was found</h2>
+  <p id="privilege" class="warn" hidden>This document uses words that signal privilege or settlement material: <span id="privilege-words"></span>. Whether to withhold or redact it is a lawyer's decision. This tool does not make it.</p>
+  <p id="removed" hidden></p>
+  <div id="findings"></div>
+</section>
+
+<section id="export" hidden aria-labelledby="h-export">
+  <h2 id="h-export">4. Check the result, then download</h2>
+  <p class="hint">On PDF pages, drag to draw a black box. Click a box you drew, or a box over a form field or note, to remove it.</p>
+  <div id="preview"></div>
+  <p id="confirm-row"><label class="pick"><input type="checkbox" id="confirm"> I read the whole preview and nothing that must be hidden is visible</label></p>
+  <p><button type="button" id="download" disabled>Download redacted file</button></p>
+  <label for="reason">Reason to record in the log</label>
+  <select id="reason"></select>
+  <p><button type="button" id="download-log" disabled>Download redaction log (no original values)</button></p>
+</section>
+<noscript><p class="warn">This tool needs JavaScript.</p></noscript>
+<footer><p>{{FOOTER}}</p></footer>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

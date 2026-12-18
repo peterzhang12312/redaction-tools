@@ -1,0 +1,44 @@
+%PDF-1.6
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /AcroForm << /Fields [6 0 R] >> >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [3 0 R] >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R /Annots [6 0 R] >>
+endobj
+4 0 obj
+<< /Length 146 >>
+stream
+BT /F1 14 Tf 72 720 Td (Lease application. Tenant phone \(212\) 555-0147 on file.) Tj ET
+BT /F1 14 Tf 72 690 Td (Unrelated line that stays.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type0 /BaseFont /X /Encoding /PRIVATECLIENT42 /DescendantFonts [<< /Type /Font /Subtype /CIDFontType0 /BaseFont /X /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> >>] >>
+endobj
+6 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Tx /T (ssn) /V (521-48-3907) /F 4 /Rect [72 640 272 660] /P 3 0 R /AP << /N 7 0 R >> >>
+endobj
+7 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 200 20] /Resources << /Font << /F1 5 0 R >> >> /Length 39 >>
+stream
+BT /F1 12 Tf 2 5 Td (521-48-3907) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000090 00000 n 
+0000000147 00000 n 
+0000000289 00000 n 
+0000000486 00000 n 
+0000000556 00000 n 
+0000000697 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+874
+%%EOF
