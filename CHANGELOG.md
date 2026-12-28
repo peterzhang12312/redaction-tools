@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- Root landing page in `dist/index.html` with links to the company and real estate pages.
+- GitHub Actions workflow that builds `dist/` and deploys it to GitHub Pages.
+- Warning near download when name suggestions are still unticked, with one-click tick or review. Download is still allowed if the user proceeds.
+- Synthetic sample files in `samples/`, screenshots, and a shorter README opening for first-time visitors.
+
 ## 0.1.0 - 2026-12-18
 First release.
 - Two static pages built by `build.mjs`: company and real estate development profiles.

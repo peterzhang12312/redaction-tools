@@ -1,22 +1,36 @@
 # redaction-tools
 
-Static web pages that redact `.txt`, `.md`, `.csv`, `.docx` and `.pdf` files entirely in the browser. Your document is not uploaded.
+Redact `.txt`, `.md`, `.csv`, `.docx` and `.pdf` files in your browser. Nothing is uploaded.
+
+**Live demo:** https://peterzhang12312.github.io/redaction-tools/
+
+![Landing page with company and real estate choices](docs/landing.png)
+
+![Review screen: John Doe is suggested but still unticked, so the name stays visible in the preview](docs/review-warning.png)
+
+![Download warning: 1 suggested name is still unticked](docs/download-warning.png)
+
+![Preview after ticking the suggested name: John Doe is replaced with a label](docs/preview-redacted.png)
 
 There are two pages, one per industry profile: **company** (contracts, HR files, customer records, letters) and **real estate development** (leases, rent rolls, purchase agreements, loan and closing papers). A profile is a set of default patterns plus a private term list that you type or load on your own machine (your entities, projects and people).
 
-It is meant for lawyers, paralegals and small companies who prepare documents for sharing and want a local, reviewable first pass.
+It is meant for people who prepare documents for sharing and want a local, reviewable first pass.
 
 **Not legal advice. Redaction is not guaranteed. A person must read the whole output before sharing it.**
 
-## Build and run
+## Quickstart
 
 Requires Node.js (tested with Node 24.12 and npm 11.6) and Python only if you use the example server below.
 
     npm ci
-    node build.mjs                                  # writes dist/company/ and dist/real-estate/
-    python -m http.server 8765 --directory dist     # any static file server works
+    node build.mjs
+    python -m http.server 8765 --directory dist
 
-Then open `http://127.0.0.1:8765/company/` or `http://127.0.0.1:8765/real-estate/`. The pages are plain static folders: put `dist/company/` or `dist/real-estate/` on any static host. They must be served over HTTP; opening `index.html` as a local file was not tested.
+Then open `http://127.0.0.1:8765/`. Load `samples/company-memo.txt` on the company page, or `samples/real-estate-rentroll.csv` on the real estate page. Those files use invented data only (`John Doe`, `123-45-6789`, `test@example.com`, `(555) 010-9999`, `742 Evergreen Terrace`).
+
+The build writes `dist/index.html`, `dist/company/` and `dist/real-estate/`. The pages are plain static folders and must be served over HTTP; opening `index.html` as a local file fails because of module CORS and the page's `form-action 'none'` policy.
+
+To publish the demo on GitHub Pages: in the repository settings, set Pages source to **GitHub Actions**. The workflow in `.github/workflows/pages.yml` builds `dist/` and deploys it on pushes to `main` and on `workflow_dispatch`.
 
 Hosting note: the page sets its Content Security Policy in a meta tag, and a meta tag cannot set `frame-ancestors`. If you host the pages, send the response header `Content-Security-Policy: frame-ancestors 'none'` so other sites cannot put the page in a frame.
 
@@ -28,13 +42,13 @@ Company profile adds employee ID, customer ID, and contract or invoice number.
 
 Real estate profile adds parcel number (APN, borough-block-lot), loan number, escrow / title / file number, unit or suite number, and contract, permit, lease and application numbers. CSV rent rolls get column suggestions (tenant, guarantor, contact, unit, rent).
 
-Names are found only if you list them (one per line, with an optional `person:`, `minor:`, `entity:`, `project:` or `other:` prefix) or if you tick them from a short list of suggestions (found after labels such as `Name:`, `Tenant:`, `Guarantor:`, in normal or capital letters, and after Mr./Ms./Mrs./Dr.).
+Names are found only if you list them (one per line, with an optional `person:`, `minor:`, `entity:`, `project:` or `other:` prefix) or if you tick them from a short list of suggestions (found after labels such as `Name:`, `Tenant:`, `Guarantor:`, in normal or capital letters, and after Mr./Ms./Mrs./Dr.). Suggestions start unticked. If any are still unticked at download time, the page shows a warning with the count and buttons to tick them or jump to the list. You can still download if you choose to proceed.
 
 Listing a person also blacks out their surname alone, wherever it appears and in any case, which can hide ordinary words that are also surnames. Every finding is listed for review before anything is applied. Replacement labels are typed and consistent (`[PERSON-1]`, `[SSN-1]`). An optional court-filing mode keeps only the last four digits of ID and account numbers and the birth year; it does not make a filing comply with any rule. In a PDF, boxes are painted over the text positions that were found and each page is replaced by a picture. For text, CSV and DOCX files the page re-reads the new file and searches it for every ticked value. **No such value search is run on the PDF output**; the only PDF checks are that the new file holds no text or annotations, and that the painted boxes are black (a check of the painting step, not of coverage). See SPEC.md for the detail.
 
 ## Limits
-- Redaction is not guaranteed. A person must read the whole output.
-- Names are only found if listed, or ticked from the few suggestions.
+- This is a browser-only first pass. A person must read the whole output. Human review is required.
+- Names are only found if listed, or ticked from the few suggestions. Unlabeled names must be listed.
 - No OCR: scans and text inside images are not read. Draw boxes by hand.
 - DOCX output is plain paragraphs; formatting, tables, images, charts are not kept.
 - PDF output is pictures of the pages: not searchable, larger, not accessible to screen readers.
@@ -62,7 +76,7 @@ If you host the pages, the host's own server can see ordinary requests for the p
     npm test                                              # unit tests, node:test
     PLAYWRIGHT_DIR=<path to playwright> node test/e2e.mjs # browser run on both built pages (needs Playwright and a Chromium; run node build.mjs first)
 
-Results on 2026-12-18 (Node 24.12.0, Playwright 1.58.2, Chromium): `npm test` ran 20 tests, 20 passed, 0 failed. The end-to-end script printed PASS for: a document cannot name a file for the page to request; txt; csv; docx; pdf (including a filled form field and the PDF-specific status message); no console errors and no request left the page origin. All test documents are invented. The end-to-end script rewrites the files in `test/fixtures/` and writes outputs to `test/out/`.
+Results on 2026-12-18 (Node 24.12.0, Playwright 1.58.2, Chromium): `npm test` ran 20 tests, 20 passed, 0 failed. The end-to-end script printed PASS for: a document cannot name a file for the page to request; txt; csv; docx; pdf (including a filled form field and the PDF-specific status message); no console errors and no request left the page origin. The unit suite now also checks that `Name: John Doe` is an unticked suggestion. The end-to-end script also checks the landing page and the warning shown when name suggestions are still unticked. All test documents are invented. The end-to-end script rewrites the files in `test/fixtures/` and writes outputs to `test/out/`.
 
 Tests cover only what is listed above. They do not show that every sensitive item in a real document is found.
 

@@ -49,6 +49,10 @@
   <h2 id="h-export">4. Check the result, then download</h2>
   <p class="hint">On PDF pages, drag to draw a black box. Click a box you drew, or a box over a form field or note, to remove it.</p>
   <div id="preview"></div>
+  <div id="name-warning" class="warn attention" hidden role="alert">
+    <p><strong><span id="name-warning-count">0</span> suggested name<span id="name-warning-plural">s</span> still unticked.</strong> Name suggestions start unticked on purpose. If you download now, those names stay visible in the file.</p>
+    <p class="warn-actions"><button type="button" id="tick-suggested-names">Tick all suggested names</button> <button type="button" id="review-suggested-names">Review suggested names</button></p>
+  </div>
   <p id="confirm-row"><label class="pick"><input type="checkbox" id="confirm"> I read the whole preview and nothing that must be hidden is visible</label></p>
   <p><button type="button" id="download" disabled>Download redacted file</button></p>
   <label for="reason">Reason to record in the log</label>

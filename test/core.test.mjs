@@ -1,7 +1,7 @@
 // All names, numbers and addresses below are invented for testing.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { collect, locate, parseTerms, makeLabeler, redactText, survivors, privilegeHits, parseCSV, toCSV, columnGuess, clean, redactSegments, SEP, labelKey } from '../src/core.js'
+import { collect, locate, parseTerms, makeLabeler, redactText, survivors, privilegeHits, parseCSV, toCSV, columnGuess, clean, redactSegments, SEP, labelKey, untickedNameSuggestions } from '../src/core.js'
 import { readDocx, writeDocx, zipStore } from '../src/docx.js'
 import { pageText } from '../src/pdfread.js'
 
@@ -189,4 +189,15 @@ test('capitalised labels give name suggestions', () => {
   const names = e.filter((x) => x.type === 'NAME').map((x) => x.value)
   for (const n of ['JOHN Q. PUBLIC', 'MARIA DEL CARMEN', 'Riley Example', 'JAMES HOLDEN']) assert.ok(names.includes(n), n + ' not in ' + JSON.stringify(names))
   assert.ok(e.filter((x) => x.type === 'NAME').every((x) => !x.on))
+})
+
+test('Name: John Doe is an unticked suggestion until the user ticks it', () => {
+  const e = collect('Name: John Doe\nSSN 123-45-6789.', { profile: 'company' })
+  const names = untickedNameSuggestions(e)
+  assert.deepEqual(names.map((x) => x.value), ['John Doe'])
+  assert.equal(names[0].on, false)
+  names[0].on = true
+  assert.deepEqual(untickedNameSuggestions(e), [])
+  const listed = collect('Name: John Doe', { terms: parseTerms('person: John Doe') })
+  assert.deepEqual(untickedNameSuggestions(listed), [])
 })
