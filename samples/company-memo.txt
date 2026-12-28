@@ -1,0 +1,16 @@
+INTERNAL MEMO (synthetic sample — invented data only)
+
+To: Records team
+From: Example Widgets LLC
+Date: 14 March 2026
+
+Name: John Doe
+Employee ID: EMP-10001
+SSN: 123-45-6789
+Email: test@example.com
+Phone: (555) 010-9999
+Home address: 742 Evergreen Terrace, Springfield, IL 62701
+
+Please prepare a copy of this memo for an outside vendor. Hide personal details before sharing.
+
+This file is a made-up example for trying the company redaction page. It is not a real person, company, or document.

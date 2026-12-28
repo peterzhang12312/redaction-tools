@@ -1,5 +1,5 @@
 // Page logic. Document content stays in this tab: nothing is stored or sent, and it is only ever placed with textContent.
-import { TYPES, SEP, clean, collect, locate, variants, parseTerms, makeLabeler, labelKey, redactSegments, survivors, privilegeHits, parseCSV, toCSV, columnGuess } from './core.js'
+import { TYPES, SEP, clean, collect, locate, variants, parseTerms, makeLabeler, labelKey, redactSegments, survivors, privilegeHits, parseCSV, toCSV, columnGuess, untickedNameSuggestions } from './core.js'
 import { readDocx, writeDocx } from './docx.js'
 import { imagePdf } from './pdfwrite.js'
 import { pageText, pageSpans, matchBoxes, rectBox } from './pdfread.js'
@@ -142,7 +142,8 @@ function showReview() {
   const groups = new Map()
   for (const e of entries) groups.set(e.type, [...(groups.get(e.type) || []), e])
   for (const [type, group] of groups) {
-    const set = el('fieldset', {}, el('legend', { textContent: `${TYPES[type]} (${group.length})${type === 'NAME' || type === 'AMOUNT' ? ' - not ticked: tick what must go' : ''}` }))
+    const set = el('fieldset', type === 'NAME' ? { id: 'name-suggestions', tabIndex: -1 } : {}, el('legend', { textContent: `${TYPES[type]} (${group.length})${type === 'NAME' || type === 'AMOUNT' ? ' - not ticked: tick what must go' : ''}` }))
+    if (type === 'NAME' && group.some((e) => !e.on)) set.classList.add('attention')
     const boxes = []
     set.append(check('All of these', group.every((e) => e.on), (on) => { group.forEach((e) => { e.on = on }); boxes.forEach((b) => { b.checked = on }); changed() }))
     for (const e of group) {
@@ -160,6 +161,7 @@ function showReview() {
     list.prepend(set)
   }
   if (!entries.length && !columns.length) list.append(el('p', { textContent: 'Nothing was detected. That does not mean the document is clean. Read all of it.' }))
+  updateNameWarning()
   const hits = privilegeHits(all)
   $('privilege').hidden = !hits.length
   $('privilege-words').textContent = hits.join(', ')
@@ -271,8 +273,30 @@ function previewPdf(box) {
   update()
 }
 
+function updateNameWarning() {
+  const n = untickedNameSuggestions(entries).length
+  const box = $('name-warning')
+  box.hidden = n === 0
+  $('name-warning-count').textContent = String(n)
+  $('name-warning-plural').textContent = n === 1 ? '' : 's'
+}
+
+function tickSuggestedNames() {
+  for (const e of untickedNameSuggestions(entries)) e.on = true
+  showReview()
+  changed()
+}
+
+function reviewSuggestedNames() {
+  const box = $('name-suggestions')
+  if (!box) return
+  box.scrollIntoView({ block: 'center' })
+  box.focus()
+}
+
 function update() {
   if (!doc) return
+  updateNameWarning()
   const ready = doc.kind === 'pdf' ? doc.pages.every((p) => p.checked) : $('confirm').checked
   $('download').disabled = !ready
   $('download-log').disabled = !ready
@@ -384,7 +408,7 @@ function reset() {
   entries = []
   columns = []
   for (const id of ['findings', 'preview', 'removed']) $(id).replaceChildren()
-  for (const id of ['review', 'export', 'privilege', 'removed']) $(id).hidden = true
+  for (const id of ['review', 'export', 'privilege', 'removed', 'name-warning']) $(id).hidden = true
 }
 
 const guard = (fn, freeze = false) => async () => {
@@ -408,5 +432,7 @@ $('load-terms').addEventListener('change', guard(async () => {
 }))
 $('download').addEventListener('click', guard(download, true))
 $('download-log').addEventListener('click', guard(downloadLog))
+$('tick-suggested-names').addEventListener('click', tickSuggestedNames)
+$('review-suggested-names').addEventListener('click', reviewSuggestedNames)
 $('clear').addEventListener('click', () => { reset(); $('input-form').reset(); say('Cleared.') })
 addEventListener('pagehide', () => { reset(); $('input-form').reset() })

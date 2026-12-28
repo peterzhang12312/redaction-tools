@@ -12,6 +12,8 @@ export const TYPES = {
 // Ticked by default. AMOUNT (business figure) and NAME (guess) are not.
 const OFF_BY_DEFAULT = new Set(['AMOUNT', 'NAME'])
 
+export const untickedNameSuggestions = (entries) => entries.filter((e) => e.type === 'NAME' && !e.on)
+
 const luhn = (s) => {
   const d = s.replace(/\D/g, '')
   if (d.length < 13 || d.length > 19 || /^(\d)\1+$/.test(d)) return false

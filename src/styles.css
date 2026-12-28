@@ -13,6 +13,11 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 :focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
 fieldset { border: 1px solid var(--line); border-radius: 8px; margin: .8rem 0; max-height: 18rem; overflow: auto; }
 .warn { border-left: 4px solid var(--accent); background: #fff; padding: .5rem .9rem; }
+.attention { border-left-color: #a4161a; background: #fff4e8; }
+#name-warning { margin: 1rem 0; }
+#name-warning .warn-actions { margin: .6rem 0 0; }
+#tick-suggested-names { background: var(--accent); }
+#name-suggestions.attention { border-color: #a4161a; }
 .bad { color: #a4161a; font-weight: 600; }
 .hint, footer { color: var(--soft); font-size: .9rem; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1rem; max-height: 32rem; overflow: auto; }

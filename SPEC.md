@@ -29,7 +29,7 @@ Common identifiers (both profiles): US SSN and ITIN; EIN; email; phone; payment 
 Real estate extras: parcel number (APN), NYC borough-block-lot, loan number, escrow / file / title order number, unit or suite number, contract / permit / lease / application numbers, rent-roll columns (tenant, guarantor, contact, unit, rent).
 Company extras: employee ID, customer ID, contract or invoice number.
 Term list: one per line, optional type prefix (`person:`, `minor:`, `entity:`, `project:`, `other:`). Matching ignores case, extra spaces and line breaks; an entity also matches without its suffix (LLC, Inc., LP, Corp.); a person's surname alone also matches, wherever it appears and in any case (so an ordinary word that is also a surname is blacked out too). A "never redact" list suppresses matches wholly inside one of its phrases.
-Suggestions (unticked): capitalised name pairs after labels such as `Name:`, `Attn:`, `By:`, `Tenant:`, `Guarantor:` (also written in capitals, for example `TENANT:`), and after Mr./Ms./Mrs./Dr. Names without such a label, and names the tool was not given, are not found.
+Suggestions (unticked): capitalised name pairs after labels such as `Name:`, `Attn:`, `By:`, `Tenant:`, `Guarantor:` (also written in capitals, for example `TENANT:`), and after Mr./Ms./Mrs./Dr. Names without such a label, and names the tool was not given, are not found. If any name suggestion is still unticked, the page shows a warning next to the download button with the count, a control that ticks all of those suggestions, and a control that jumps to the suggestion list. Download is still allowed if the user proceeds.
 The detector table is `src/core.js`.
 
 ## 5. Review screen
@@ -57,8 +57,8 @@ Soft hyphens and zero-width characters are removed from input. Full-width forms 
 - No claim words such as "best", "expert", "specialist", "guaranteed", "compliant".
 
 ## 10. Files
-`src/{core.js,docx.js,pdfread.js,pdfwrite.js,app.js,index.html,styles.css}`, `build.mjs` (writes `dist/company/` and `dist/real-estate/`, copies pdf.js with its licence, cmaps, standard fonts and wasm decoders), `test/core.test.mjs`, `test/e2e.mjs`, `test/fixtures/` (invented documents only), `SOURCES.md`, `README.md`.
+`src/{core.js,docx.js,pdfread.js,pdfwrite.js,app.js,index.html,styles.css,landing.html,landing.css}`, `build.mjs` (writes `dist/index.html`, `dist/company/` and `dist/real-estate/`, copies pdf.js with its licence, cmaps, standard fonts and wasm decoders, and copies `samples/`), `test/core.test.mjs`, `test/e2e.mjs`, `test/fixtures/` (invented documents only), `samples/` (synthetic files for trying the pages), `SOURCES.md`, `README.md`.
 
 ## 11. Done means
 1. `node --test test/core.test.mjs` passes: every planted identifier in the invented fixtures is found; checksum negatives are not; DOCX output contains none of the planted values, comments or deleted text.
-2. The browser end-to-end run on both built pages passes for txt, csv, docx and pdf, including a filled PDF form field, with no request leaving the page's own origin.
+2. The browser end-to-end run on both built pages passes for txt, csv, docx and pdf, including a filled PDF form field, with no request leaving the page's own origin. The same run checks the landing page and the unticked-name warning.

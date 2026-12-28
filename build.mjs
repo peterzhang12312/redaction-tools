@@ -1,4 +1,4 @@
-// Writes dist/company/ and dist/real-estate/: static folders that can be served as they are.
+// Writes dist/index.html plus dist/company/ and dist/real-estate/: static folders that can be served as they are.
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -25,9 +25,16 @@ export const PAGES = {
   }
 }
 
+const DIST = path.join(ROOT, 'dist')
+fs.rmSync(DIST, { recursive: true, force: true })
+fs.mkdirSync(DIST, { recursive: true })
+fs.copyFileSync(path.join(SRC, 'landing.html'), path.join(DIST, 'index.html'))
+fs.copyFileSync(path.join(SRC, 'landing.css'), path.join(DIST, 'landing.css'))
+fs.cpSync(path.join(ROOT, 'samples'), path.join(DIST, 'samples'), { recursive: true })
+console.log('built dist/index.html')
+
 for (const [slug, vars] of Object.entries(PAGES)) {
-  const out = path.join(ROOT, 'dist', slug)
-  fs.rmSync(out, { recursive: true, force: true })
+  const out = path.join(DIST, slug)
   fs.mkdirSync(path.join(out, 'vendor'), { recursive: true })
   const html = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8').replace(/\{\{(\w+)\}\}/g, (_, k) => {
     if (!(k in vars)) throw new Error('missing page value: ' + k)

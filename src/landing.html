@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Redaction tools</title>
+<meta name="description" content="Redact txt, md, csv, docx and pdf files in your browser. Nothing is uploaded.">
+<link rel="stylesheet" href="./landing.css">
+</head>
+<body>
+<main>
+<h1>Redaction tools</h1>
+<p class="lead">Black out personal and confidential details in documents. Everything runs locally in your browser. Your files are not uploaded.</p>
+<div class="warn" role="note">
+  <p><strong>Redaction is not guaranteed. A person must read every page of the output before it is shared.</strong></p>
+  <p>This is a first-pass tool. It does not read scans or text inside pictures, and names are found only if you list them or tick a suggestion. It is not legal advice.</p>
+</div>
+<nav class="choices" aria-label="Choose a redaction page">
+  <a class="choice" href="./company/">
+    <strong>Company</strong>
+    <span>Contracts, HR files, customer records and letters.</span>
+  </a>
+  <a class="choice" href="./real-estate/">
+    <strong>Real estate</strong>
+    <span>Leases, rent rolls, purchase agreements, loan and closing papers.</span>
+  </a>
+</nav>
+<p>Try the invented files in <a href="./samples/company-memo.txt">samples/company-memo.txt</a> and <a href="./samples/real-estate-rentroll.csv">samples/real-estate-rentroll.csv</a>. They contain only fake data.</p>
+<footer><p>Free open-source tool. Test it on made-up documents before you rely on it.</p></footer>
+</main>
+</body>
+</html>
