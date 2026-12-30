@@ -2,7 +2,7 @@
   "name": "redaction-tools",
   "version": "0.1.0",
   "description": "Static pages that redact txt, md, csv, docx and pdf files entirely in the browser, with company and real-estate development profiles.",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "repository": { "type": "git", "url": "git+https://github.com/peterzhang12312/redaction-tools.git" },
   "homepage": "https://github.com/peterzhang12312/redaction-tools",
   "bugs": { "url": "https://github.com/peterzhang12312/redaction-tools/issues" },

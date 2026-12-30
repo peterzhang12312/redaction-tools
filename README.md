@@ -99,4 +99,10 @@ See SECURITY.md. The maintainer will enable GitHub private vulnerability reporti
 
 ## Licence
 
-MIT. See LICENSE.
+Apache License 2.0. See `LICENSE` and `NOTICE`.
+
+## Attribution
+
+This is a personal open-source project by Peter Zhang, founder of PlaudeAPI. If you redistribute this work or a derivative of it, keep the `LICENSE` and `NOTICE` files with your distribution.
+
+Suggested credit: `Based on redaction-tools by Peter Zhang (PlaudeAPI)`

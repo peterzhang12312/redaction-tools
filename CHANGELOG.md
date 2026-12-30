@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Relicensed from MIT to Apache License 2.0, with a NOTICE file requiring attribution to Peter Zhang (PlaudeAPI) on redistribution.
 - Root landing page in `dist/index.html` with links to the company and real estate pages.
 - GitHub Actions workflow that builds `dist/` and deploys it to GitHub Pages.
 - Warning near download when name suggestions are still unticked, with one-click tick or review. Download is still allowed if the user proceeds.
