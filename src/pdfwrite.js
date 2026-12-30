@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// redaction-tools by Peter Zhang (PlaudeAPI) — keep this notice; see NOTICE
 // Write a PDF that holds one JPEG picture per page and nothing else: no text, fonts, annotations or metadata.
 const te = new TextEncoder()
 

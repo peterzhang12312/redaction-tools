@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// redaction-tools by Peter Zhang (PlaudeAPI) — keep this notice; see NOTICE
 // Read a .docx into plain paragraphs, and write a new minimal .docx from paragraphs.
 // Nothing from the input file is copied into the output.
 

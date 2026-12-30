@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// redaction-tools by Peter Zhang (PlaudeAPI) — keep this notice; see NOTICE
 // Geometry and text assembly for PDF pages (pdf.js output). Pure functions apart from the objects passed in.
 import { clean } from './core.js'
 

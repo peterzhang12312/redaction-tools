@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* redaction-tools by Peter Zhang (PlaudeAPI) — keep this notice; see NOTICE */
 :root { color-scheme: light; --ink: #191918; --soft: #55544f; --paper: #fffef2; --line: #d9d8cc; --accent: #fcaa2d; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }

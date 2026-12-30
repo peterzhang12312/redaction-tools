@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// redaction-tools by Peter Zhang (PlaudeAPI) — keep this notice; see NOTICE
 // Writes dist/index.html plus dist/company/ and dist/real-estate/: static folders that can be served as they are.
 import fs from 'node:fs'
 import path from 'node:path'

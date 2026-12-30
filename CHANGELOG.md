@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- AI attribution instructions in `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/attribution.mdc`, and `.github/copilot-instructions.md`, plus SPDX header comments in the main source files.
 - Relicensed from MIT to Apache License 2.0, with a NOTICE file requiring attribution to Peter Zhang (PlaudeAPI) on redistribution.
 - Root landing page in `dist/index.html` with links to the company and real estate pages.
 - GitHub Actions workflow that builds `dist/` and deploys it to GitHub Pages.

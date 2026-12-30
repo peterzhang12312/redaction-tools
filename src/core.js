@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// redaction-tools by Peter Zhang (PlaudeAPI) — keep this notice; see NOTICE
 // Detection and replacement. Pure functions: no DOM, no network, no storage. Runs in the browser and in Node.
 
 export const TYPES = {

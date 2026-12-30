@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// redaction-tools by Peter Zhang (PlaudeAPI) — keep this notice; see NOTICE
 // Page logic. Document content stays in this tab: nothing is stored or sent, and it is only ever placed with textContent.
 import { TYPES, SEP, clean, collect, locate, variants, parseTerms, makeLabeler, labelKey, redactSegments, survivors, privilegeHits, parseCSV, toCSV, columnGuess, untickedNameSuggestions } from './core.js'
 import { readDocx, writeDocx } from './docx.js'
